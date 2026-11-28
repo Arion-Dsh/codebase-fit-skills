@@ -17,7 +17,7 @@ Follow the user's request first, then the applicable `AGENTS.md` files and archi
 - Keep ownership explicit. Avoid mutable global singletons, `static mut`, undocumented `OnceLock` globals, and copies that create competing sources of truth.
 - When using `Arc<Mutex<_>>`, `RwLock`, channels, or atomics, explain why sharing is needed and define its lifetime and thread-safety guarantees.
 
-Review responsibilities around 40 lines for an ordinary function, 60 for a complex function, 400–500 for a source file, five parameters, or three levels of nesting. Split code when responsibilities are mixed.
+Review responsibilities around 40 lines for an ordinary function, 60 for a complex function, 400–500 for a source file, five parameters, or three levels of nesting. Split code when responsibilities are mixed. Treat high branching paired with low test coverage as high change risk (CRAP): for touched functions, simplify control flow or cover the branches thoroughly, and consolidate obvious duplication introduced by the change.
 
 ## 2. Types, APIs, and ownership
 

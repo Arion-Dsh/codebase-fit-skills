@@ -47,6 +47,7 @@ Follow the user's request first, then the applicable `AGENTS.md` files and archi
 - Name tests for their conditions and outcomes. Favor public behavior, invariants, and failure paths over assertions tied to internals.
 - Use table-driven tests and subtests when cases share a structure.
 - When the benefit justifies it, add a regression test that reproduces the defect being fixed.
+- Verify test strength, not just line execution: ensure assertions fail when the targeted defect or key branch logic breaks, rather than relying on weak assertions or excessive mocks.
 - Use minimal, stable, redacted data. Isolate resources with temporary directories, cleanup functions, and local test servers.
 - Avoid making tests depend on the public internet, production databases, conflicting ports, or fixed sleeps. Use explicit synchronization and bounded waits for concurrency tests.
 - Check global state, environment variables, and shared resources before using `t.Parallel()`. Coordinate changes to process-wide state.
@@ -75,11 +76,12 @@ go test ./...
 - Extend the verification matrix for platform-specific files, cgo, build tags, and multiple modules. Report cross-compilation and execution on the target separately.
 - Give fuzz and benchmark runs a specific package, target, and budget. Compare performance with consistent inputs and environments.
 - Follow project policy for checks such as `govulncheck` when dependencies or security-relevant code change. Report tooling and network limitations.
+- When the project configures coverage, complexity, or mutation tools (such as `go test -cover`, complexity linters, or mutation runners) or the task warrants them, run them on the affected packages. Do not invent makeshift proxy scripts to approximate missing quality tools or install unrequested tools; report missing checks and gaps explicitly.
 - Use a proportionate check for documentation-only and other low-risk changes. Expand checks when new findings warrant it.
 
 ## 7. Delivery
 
-- Inspect the final diff for unrelated formatting, temporary files, debug output, credentials, and dependency drift.
+- Inspect the final diff for unrelated formatting, temporary files, debug output, credentials, dependency drift, and any introduced duplication or overly complex under-tested functions. Clean up issues introduced by the change while avoiding unrelated refactors.
 - Summarize changes, files, checks actually run, and material risks or limitations.
 - For required checks you could not run, give the reason and the command that would complete verification. Claim only results you observed.
 - Use output or other evidence to distinguish regressions from pre-existing repository or environment problems.

@@ -50,6 +50,7 @@ TODO(issue-or-owner): reason, impact, and what must happen to complete the work
 - Name tests for conditions and expected outcomes. Make setup, execution, and assertions easy to identify.
 - Verify one main behavior per test. Favor public behavior, domain invariants, and failure paths.
 - When practical, add a regression test that reproduces the defect being fixed.
+- Verify test strength, not just line execution: ensure assertions fail when the targeted defect or key branch logic breaks, rather than relying on weak assertions or mocks that hide broken behavior.
 - Use stable, minimal, redacted data. Record the seed for randomized tests and include enough context when they fail.
 - Verify cleanup and repeated execution where resources, threads, tasks, locks, files, connections, or GPU objects are involved.
 - Use snapshots when a large output is deterministic. Assert important behavior directly.
@@ -68,6 +69,7 @@ cargo test
 - Cover affected combinations the project supports, including default, minimal, or selected features where relevant. Check mutually exclusive features separately and use `--all-features` only for supported combinations.
 - Select `--all-targets` based on the impact of the change. Apply `-D warnings` according to the project's diagnostic and CI policy.
 - Add relevant integration tests, examples, benchmarks, data migrations, generator checks, cleanup checks, or UI and rendering verification. Report cross-compilation and execution on the target separately.
+- When the project configures coverage, complexity, or mutation tools (such as `cargo-llvm-cov` or `cargo-mutants`) or the task warrants them, run them on the affected crates. Do not invent makeshift proxy scripts to approximate missing quality tools or install unrequested tools; report missing checks and gaps explicitly.
 
 For checks you could not run, record the blocker and the relevant command.
 
@@ -75,7 +77,7 @@ For checks you could not run, record the blocker and the relevant command.
 
 - Summarize changes, changed files, checks actually run, and remaining verification, with reasons.
 - Claim only the commands, tests, builds, and manual checks you performed.
-- Review the diff for temporary files, debug output, credentials, stray generated files, and unrelated formatting.
+- Review the diff for temporary files, debug output, credentials, stray generated files, unrelated formatting, and any introduced duplication or overly complex under-tested functions. Clean up issues introduced by the change while avoiding unrelated refactors.
 - Preserve user edits. Create commits, push, or rewrite history only within the requested scope.
 
 ## 7. Completion checklist

@@ -16,8 +16,9 @@
 ## Verification and delivery
 
 - Cover affected domain rules, state transitions, and failure paths with local tests. Use controllable coroutine dispatchers and time where the test tooling supports them.
+- Verify test strength, not just line execution: ensure assertions fail when the targeted defect or key branch logic breaks. Use coverage, complexity, or mutation tasks (such as `kover`, `detekt`, or `pitest`) when configured by the project or requested; do not invent makeshift proxy scripts to approximate missing tools or install unrequested tools—report verification gaps explicitly.
 - Check affected flows for UI, navigation, permissions, configuration changes, restoration, installation, upgrades, or system capabilities on an appropriate device. For UI changes, check font scaling, system bars, the software keyboard, and accessibility semantics as applicable. Test upgrades and migrations with authorized, representative old versions or data while preserving existing device data.
-- Review the diff for unrelated formatting, stray generated files, credentials, and debug output. Report the changes, checks actually passed, and any gaps with reasons. For device tests, record the variant, whether it ran on a physical device or emulator, the OS version, and the result.
+- Review the diff for unrelated formatting, stray generated files, credentials, debug output, and any introduced duplication or overly complex under-tested functions. Clean up issues introduced by the change while avoiding unrelated refactors. Report the changes, checks actually passed, and any gaps with reasons. For device tests, record the variant, whether it ran on a physical device or emulator, the OS version, and the result.
 
 ## References
 

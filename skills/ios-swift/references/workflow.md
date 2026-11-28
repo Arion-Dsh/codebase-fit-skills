@@ -16,8 +16,9 @@
 ## Verification and delivery
 
 - Use the project's Swift Testing, XCTest, or XCUITest setup. Cover affected state, failures, cancellation, and cleanup. Prefer controllable dependencies, explicit synchronization, and bounded waits for concurrency tests.
+- Verify test strength, not just line execution: ensure assertions fail when the targeted defect or key branch logic breaks. Use coverage or complexity checks (such as `xccov` or configured linters) when configured by the project or requested; do not invent makeshift proxy scripts to approximate missing tools or install unrequested tools—report verification gaps explicitly.
 - For changes involving navigation, view recreation, scene lifecycle, permissions, deep links, or data migration, verify the affected paths. Cover iPadOS layout, resize behavior, and accessibility as the UI changes warrant.
-- Review the final diff and report changes, checks actually run, and remaining limits. For simulator or physical-device runs, record the scheme, destination, OS version, and result. Report host tests, iOS builds, simulator runs, and physical-device runs separately.
+- Review the final diff for unrelated changes and any introduced duplication or overly complex under-tested functions; clean up issues introduced by the change while avoiding unrelated refactors. Report changes, checks actually run, and remaining limits. For simulator or physical-device runs, record the scheme, destination, OS version, and result. Report host tests, iOS builds, simulator runs, and physical-device runs separately.
 
 ## References
 

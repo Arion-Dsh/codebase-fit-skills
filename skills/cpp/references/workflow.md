@@ -13,10 +13,11 @@
 - Consider ASan and UBSan for changes involving lifetimes or memory boundaries on supported targets. Use a separate TSan configuration for relevant shared-state or concurrency changes. Report the actual toolchain, configuration, and paths exercised.
 - For cross-platform or ABI changes, cover affected architectures, preprocessor branches, shared-library loading, and representative callers. When the project promises ABI compatibility, link or load the new library with an already-compiled caller from a previous release and exercise key calls. Report cross-compilation and execution on the target separately. Follow the project's device and ADB policy for Android verification.
 - Cover relevant boundary values, exception or error paths, cancellation, destruction, and repeated execution. Use representative old data when formats change. Record build mode, machine, and inputs for reproducible performance comparisons.
+- Verify test strength, not just line execution: ensure assertions fail when the targeted defect or key branch logic breaks. Use coverage, complexity, or mutation checks configured by the project on affected targets; do not invent makeshift proxy scripts to approximate missing tools or install unrequested tools—report verification gaps explicitly.
 
 ## Delivery
 
-- Inspect the diff for generated files, build artifacts, credentials, unrelated formatting, and toolchain drift. Preserve user edits. Report the actual build targets, test results, and verification limits.
+- Inspect the diff for generated files, build artifacts, credentials, unrelated formatting, toolchain drift, and any introduced duplication or overly complex under-tested functions. Clean up issues introduced by the change while avoiding unrelated refactors, preserve user edits, and report the actual build targets, test results, and verification limits.
 
 ## References
 

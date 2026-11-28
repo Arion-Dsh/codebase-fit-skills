@@ -6,6 +6,7 @@
 - Model IDs, units, and finite states with domain types. Choose a class, struct, or supported record type based on identity, equality, and copy semantics. Read-only interfaces and records can still hold references to mutable objects.
 - Follow the project's nullable settings. Where nullable reference types are enabled, use `T?` and non-nullable declarations to express the contract. Validate external input, deserialized data, and values from legacy assemblies at runtime. Use `!` only when you can establish why a value is non-null.
 - Model expected absence with nullable types, `TryXxx`, or the project's result types. Catch exceptions where they can be handled, translated, or given useful context. Use `throw;` to rethrow the current exception while preserving its stack trace. Avoid duplicate logs and redact private data.
+- Keep touched methods focused with low branch complexity. Treat high branching paired with low test coverage as high change risk (CRAP): simplify control flow or cover the branches thoroughly, and consolidate obvious duplication introduced by the change without refactoring unrelated code.
 
 ## Async, cancellation, and resources
 

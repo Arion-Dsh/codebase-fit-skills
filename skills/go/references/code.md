@@ -17,7 +17,7 @@ Follow the user's request first, then the applicable `AGENTS.md` files and archi
 - Pass configuration and dependencies explicitly. Avoid mutable globals, hidden singletons, and using `init()` to open application connections or start background tasks.
 - Introduce abstractions to handle real duplication or a concrete substitution boundary.
 
-Review responsibilities around 40 lines for an ordinary function, 60 for a complex function, 400–500 for a source file, five parameters, or three levels of nesting. Use judgment when reviewing straightforward error checks, table-driven tests, and generated code.
+Review responsibilities around 40 lines for an ordinary function, 60 for a complex function, 400–500 for a source file, five parameters, or three levels of nesting. Treat high branching paired with low test coverage as high change risk (CRAP): for touched functions, simplify control flow or cover the branches thoroughly, and consolidate obvious duplication introduced by the change. Use judgment when reviewing straightforward error checks, table-driven tests, and generated code.
 
 ## 2. Types, APIs, and shared data
 
