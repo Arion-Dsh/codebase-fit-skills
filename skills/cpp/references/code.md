@@ -5,7 +5,6 @@
 - Organize modules and targets by responsibility. Keep public headers self-contained and expose only the declarations and dependencies callers need. Separate testable domain rules from platform, storage, and external I/O adapters.
 - Prefer concrete types and composition. Use polymorphism, templates, and macros where the design has real variation or repetition. Use strong types, `enum class`, or named fields for units, IDs, distinct states, and complex inputs.
 - Prefer value semantics. For borrowed data, choose references, pointers, or supported views based on nullability, mutability, and length. Define ownership transfer, retention, mutation, and threading expectations at the API boundary.
-- Keep touched functions focused with low branch complexity. Treat high branching paired with low test coverage as high change risk (CRAP): simplify control flow or cover the branches thoroughly, and consolidate obvious duplication introduced by the change without refactoring unrelated code.
 
 ## Ownership, lifetimes, and errors
 

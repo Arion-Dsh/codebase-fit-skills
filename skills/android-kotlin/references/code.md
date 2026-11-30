@@ -7,7 +7,6 @@
 - Use nullable types for missing values, an `enum` or `sealed interface` for finite states, and a `data class` for structured data. Distinguish IDs or units with dedicated types when useful and supported by the toolchain and interop requirements.
 - A `val` prevents reassignment of the reference. Check whether collections and nested objects are mutable or shared before publishing state. Expose read-only state to callers.
 - Validate input at external, deserialization, and Java platform-type boundaries. Handle recoverable failures without `!!`, unsafe casts, or assertions. Preserve error distinctions that callers need and redact diagnostic data.
-- Keep touched functions focused with low branch complexity. Treat high branching paired with low test coverage as high change risk (CRAP): simplify control flow or cover the branches thoroughly, and consolidate obvious duplication introduced by the change without refactoring unrelated code.
 
 ## UI state and lifecycle
 

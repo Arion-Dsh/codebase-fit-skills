@@ -6,7 +6,6 @@
 - Prefer value semantics for data and state snapshots. Use classes when identity or reference lifetime matters. Use enums with associated values for mutually exclusive states, `Optional` for absence, and the project's `throws` or `Result` conventions for expected failures.
 - Validate input at external, decoding, and Objective-C interop boundaries. Handle recoverable failures without force unwraps, `as!`, `try!`, or `fatalError`. Use `try?` when discarding error details is appropriate for the caller's recovery behavior.
 - Define defaults, compatibility, and migration for `Codable`, persistence, and cross-version data. Check the deployment target before using new OS APIs and use `#available` guards and fallback behavior when needed.
-- Keep touched functions focused with low branch complexity. Treat high branching paired with low test coverage as high change risk (CRAP): simplify control flow or cover the branches thoroughly, and consolidate obvious duplication introduced by the change without refactoring unrelated code.
 
 ## UI state and reference lifetimes
 

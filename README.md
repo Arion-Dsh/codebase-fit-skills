@@ -16,6 +16,7 @@ Language-specific [Agent Skills](https://agentskills.io/specification) that help
 | [`ios-swift`](skills/ios-swift/SKILL.md) | Native iOS and iPadOS with SwiftUI or UIKit, Swift concurrency, and Xcode |
 | [`cpp`](skills/cpp/SKILL.md) | C++ ownership, lifetimes, ABI, native builds, and diagnostics |
 | [`csharp`](skills/csharp/SKILL.md) | C# across .NET, .NET Framework, and Unity |
+| [`change-risk-review`](skills/change-risk-review/SKILL.md) | On-demand pre-merge review for change risk (CRAP), test strength, and introduced duplication |
 
 ## Install
 
@@ -29,7 +30,7 @@ npx skills add Arion-Dsh/codebase-fit-skills
 # See the skills available in the repository.
 npx skills add Arion-Dsh/codebase-fit-skills --list
 
-# Install all six skills into the current project for these agents.
+# Install all skills into the current project for these agents.
 npx skills add Arion-Dsh/codebase-fit-skills --skill '*' -a codex -a claude-code -a cursor -a opencode
 
 # Install one skill for a single agent across projects.
