@@ -1,6 +1,6 @@
 ---
 name: change-risk-review
-description: On-demand pre-merge or high-risk code review focused on change risk (CRAP: branch complexity vs. test coverage), test assertion strength, and introduced duplication. Use only when the user explicitly requests a change-risk, CRAP, test-strength, or pre-merge hardening review—not for routine coding or small fixes.
+description: On-demand pre-merge or high-risk code review focused on change risk (branch complexity vs. test coverage, CRAP), test assertion strength, and introduced duplication. Use only when the user explicitly requests a change-risk, CRAP, test-strength, or pre-merge hardening review—not for routine coding or small fixes.
 license: MIT
 ---
 
